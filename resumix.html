@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="How Laura Chen built the section review and PDF export checks for a team résumé project."
+    />
+    <link rel="icon" href="lc.svg" />
+    <title>Laura Chen — Resumix</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="case.css" />
+  </head>
+  <body>
+    <a class="skip" href="#chapter-menu">Skip to chapters</a>
+    <header id="page-top">
+      <a class="logo" href="./" aria-label="LC — Laura Chen home">LC</a>
+      <nav>
+        <a href="./#work">Work</a><a href="./#about">About</a
+        ><a href="https://github.com/labot1129">GitHub</a
+        ><a class="pill" href="mailto:laurachen1129@gmail.com">Get in touch</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro">
+        <a href="./#work">All work</a>
+        <h1>Resumix</h1>
+        <p>
+          How can a candidate tailor a résumé without losing control of what it
+          says?
+        </p>
+        <small
+          >UPenn SPARC 2025 · Academic team project · Frontend
+          development</small
+        >
+      </section>
+      <div class="rail" id="chapter-menu" tabindex="-1">
+        <nav id="steps" aria-label="Case study sections">
+          <a href="#example-review">Review</a><a href="#job">Job context</a
+          ><a href="#export">PDF export</a>
+        </nav>
+        <a class="top" href="#page-top">Back to top</a>
+      </div>
+      <section id="example-review" class="review" aria-labelledby="demo-title">
+        <small>Interactive example &nbsp; / &nbsp; Prepared text</small>
+        <h2 id="demo-title">What makes it into the PDF?</h2>
+        <p>
+          Choose one version per section. Check the details carefully. Can the
+          candidate back up the added claims?
+        </p>
+        <form id="example">
+          <fieldset>
+            <legend>01 &nbsp; Experience</legend>
+            <div class="choices">
+              <label
+                ><input type="radio" name="experience" /><span>Original</span
+                ><strong
+                  >Coordinated contractors on residential projects.</strong
+                ></label
+              >
+              <label
+                ><input type="radio" name="experience" /><span
+                  >Suggested edit</span
+                ><strong
+                  >Coordinated suppliers and contractors
+                  <mark>across two townhouse blocks.</mark></strong
+                ></label
+              >
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>02 &nbsp; Skills</legend>
+            <div class="choices">
+              <label
+                ><input type="radio" name="skills" /><span>Original</span
+                ><strong
+                  >Scheduling, vendor coordination and budgeting.</strong
+                ></label
+              >
+              <label
+                ><input type="radio" name="skills" /><span>Suggested edit</span
+                ><strong
+                  >Project scheduling, vendor coordination and
+                  <mark>budget management.</mark></strong
+                ></label
+              >
+            </div>
+          </fieldset>
+          <div class="review-actions">
+            <div role="status">
+              <progress
+                max="2"
+                value="0"
+                aria-label="Sections reviewed"
+              ></progress
+              ><span id="remaining"></span>
+            </div>
+            <button type="reset">Reset</button
+            ><button id="preview" disabled type="button">
+              Preview selections
+            </button>
+          </div>
+        </form>
+        <small
+          >This recreation uses two sample sections. The original Streamlit app
+          generates a PDF. Here you can preview the wording without uploading a
+          résumé or calling an AI service.</small
+        >
+      </section>
+      <dialog id="final-copy" aria-labelledby="final-title">
+        <h2 id="final-title">Your selections</h2>
+        <h3>Experience</h3>
+        <p></p>
+        <h3>Skills</h3>
+        <p></p>
+        <form method="dialog"><button>Back to review</button></form>
+      </dialog>
+      <section class="split" id="job">
+        <h3>Why move the job URL?</h3>
+        <div>
+          <p>
+            A résumé stays mostly the same across applications. The job posting
+            changes each time. I moved the URL input into the comparison view so
+            candidates could see which role they were tailoring their wording
+            to.
+          </p>
+          <a
+            class="source"
+            href="https://github.com/labot1129/resumix/commit/824ccc8268c6c0fae03795afb5fba78890163adf"
+            >See the comparison UI changes
+            <i class="arrow" aria-hidden="true"></i
+          ></a>
+        </div>
+      </section>
+      <section class="split" id="export">
+        <h3>When is a draft ready?</h3>
+        <div>
+          <p>
+            Our team built a workflow for comparing a résumé with a job
+            description. I worked on the Streamlit interface and PDF export. A
+            suggestion can sound convincing while adding details the candidate
+            never supplied. In the example above, where did “two townhouse
+            blocks” come from?
+          </p>
+          <p>
+            I checked the session for a final version of each section before
+            enabling export. While a decision is missing, the page shows
+            progress and names the unfinished sections. This catches skipped
+            choices. The candidate still has to check the facts.
+          </p>
+          <a
+            class="source"
+            href="https://github.com/labot1129/resumix/commit/17b7ac4f05c7274cf334445a8b640cca45355ec3"
+            >See the PDF export checks <i class="arrow" aria-hidden="true"></i
+          ></a>
+        </div>
+      </section>
+      <section class="split">
+        <h3>What I’d test next</h3>
+        <div>
+          <p>
+            I’d compare a full rewrite with a view that highlights individual
+            changes. I’d ask candidates to flag any unsupported claims before
+            exporting and observe which view makes those claims easier to catch.
+            This remains a proposed test.
+          </p>
+        </div>
+      </section>
+      <div class="links">
+        <a href="https://github.com/labot1129/resumix">Project on GitHub</a
+        ><a href="alignspace.html">View AlignSpace</a>
+      </div>
+    </main>
+    <script src="chapters.js"></script>
+    <script src="site.js"></script>
+    <script src="review.js"></script>
+  </body>
+</html>

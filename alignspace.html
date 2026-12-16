@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="How Laura Chen built the client and designer interfaces for a renovation prototype at UPenn SPARC."
+    />
+    <link rel="icon" href="lc.svg" />
+    <title>Laura Chen — AlignSpace</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="case.css" />
+  </head>
+  <body>
+    <a class="skip" href="#chapter-menu">Skip to chapters</a>
+    <header id="page-top">
+      <a class="logo" href="./" aria-label="LC — Laura Chen home">LC</a>
+      <nav>
+        <a href="./#work">Work</a><a href="./#about">About</a
+        ><a href="https://github.com/labot1129">GitHub</a
+        ><a class="pill" href="mailto:laurachen1129@gmail.com">Get in touch</a>
+      </nav>
+    </header>
+
+    <main class="case">
+      <section class="opening" id="top">
+        <div>
+          <small>UPenn SPARC · 2026</small>
+          <h1>AlignSpace</h1>
+          <p>From “I love this room” to a brief a designer can use.</p>
+        </div>
+        <div>
+          <p>
+            A client shows me a kitchen photo. Is it the light, the oak, or the
+            way the countertop meets the backsplash?
+          </p>
+          <p>
+            In my design work, I kept piecing together answers from
+            conversations, reference photos and budget notes. Our SPARC team
+            prototyped a way for clients to compare AI-ranked rooms, choose
+            finishes and flag open questions for their designer.
+          </p>
+          <p>
+            I built both sides of that conversation in React. My teammates built
+            the AI pipeline, backend and infrastructure.
+          </p>
+        </div>
+      </section>
+      <section class="pathway" aria-labelledby="flow-title">
+        <h2 id="flow-title">Where the client decides</h2>
+        <ol>
+          <li>
+            <small>01 &nbsp; Client</small>Describe the room and set a budget.
+          </li>
+          <li>
+            <small>02 &nbsp; AI service</small>Rank six directions against the
+            brief.
+          </li>
+          <li>
+            <small>03 &nbsp; Client</small>Choose a direction before materials
+            are priced.
+          </li>
+          <li>
+            <small>04 &nbsp; Review</small>Swap finishes and flag decisions for
+            the designer.
+          </li>
+        </ol>
+        <p>
+          SPARC team prototype · This diagram explains the flow. The screens are
+          static examples from two rooms. I rebuilt the budget comparison for
+          this case study.
+        </p>
+      </section>
+      <div class="rail" id="chapter-menu" tabindex="-1">
+        <nav id="steps" aria-label="Case study sections"></nav>
+        <a href="#page-top" class="top">Back to top</a>
+      </div>
+      <div id="chapters"></div>
+      <dialog id="viewer" aria-label="Design detail">
+        <div class="bar">
+          <span></span><button id="zoom">Zoom in</button
+          ><button id="close">Close</button>
+        </div>
+        <div
+          id="detail"
+          tabindex="0"
+          role="region"
+          aria-label="Enlarged screen"
+        ></div>
+      </dialog>
+      <template id="cost"
+        ><div class="cost">
+          <div class="status">9:41 <b></b> ▴ ◒ ▰</div>
+          <strong>Budget review</strong>
+          <div class="estimate">
+            Estimated materials<br /><em>$31,400 – $38,200</em><br />Within the
+            $50,000 target
+          </div>
+          <div class="allocation">
+            Base estimate <b>$31,400</b>
+            <div class="meter"></div>
+            <div>Materials <b>$19,200</b></div>
+            <div>Fixtures <b>$7,000</b></div>
+            <div>Lighting <b>$5,200</b></div>
+          </div>
+          <div class="tip">
+            <b>Compare finishes</b><br />Switching from brass to brushed nickel
+            could save about $1,400.
+          </div>
+          <div class="adjust">Adjust package</div>
+          <div class="continue">Continue to summary</div>
+        </div></template
+      >
+
+      <section class="split" id="reflection">
+        <h3>What I built</h3>
+        <div>
+          <p>
+            I built client and designer interfaces in Next.js and React,
+            connected Clerk sign-in and integrated the team’s FastAPI services.
+            JJ Kim, Adam Tschida, Sam Effiom and I collaborated on the SPARC
+            prototype.
+          </p>
+          <p>
+            A finish appears twice, in its own detail view and in the full
+            package. I kept both views on the same Zustand record. A swap
+            replaces the selected item with its paired alternative, adds up the
+            line items again and checks the result against the budget.
+          </p>
+          <a
+            href="https://github.com/labot1129/AlignSpace_SPARC2026/commit/a56cf0efe86700607ea972c22a05016584f89fa5"
+            >Inspect the material swap implementation
+            <i class="arrow" aria-hidden="true"></i
+          ></a>
+          <p class="history">
+            A client may want to revisit a brief after starting another project.
+            I saved the brief, selections and confirmation state together in a
+            local snapshot. Opening it in read-only mode lets the client check
+            an earlier decision without changing the current package.
+          </p>
+          <a
+            href="https://github.com/labot1129/AlignSpace_SPARC2026/commit/4721d6a3af3ff01d1220e880930539b58e7946eb"
+            >Inspect project history and read-only review
+            <i class="arrow" aria-hidden="true"></i
+          ></a>
+        </div>
+      </section>
+      <section class="split">
+        <h3>Where the prototype ends</h3>
+        <div>
+          <p>
+            The kitchen demo uses a fixed dataset. The AI service started with a
+            bathroom catalog, and the sample prices cover materials only. Local
+            history lets a client revisit choices, but an offline snapshot
+            cannot confirm that a designer received them.
+          </p>
+          <p>
+            Next I want to connect the kitchen catalog to the recommendation
+            service and test one complete handoff across two accounts. The check
+            is simple. After a client swaps the countertop and signs out, does
+            the designer see the same finish, estimate and open decisions?
+          </p>
+          <p>
+            These are development goals. We have no client adoption or usability
+            results to report.
+          </p>
+        </div>
+      </section>
+      <div class="links">
+        <a href="https://github.com/labot1129/AlignSpace_SPARC2026"
+          >Project on GitHub</a
+        ><a href="resumix.html">Next project · Resumix</a>
+      </div>
+    </main>
+    <script src="case.js"></script>
+    <script src="chapters.js"></script>
+    <script src="site.js"></script>
+  </body>
+</html>
