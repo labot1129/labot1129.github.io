@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="Laura Chen is a Toronto-based product designer and AI builder, combining six years in spatial design and project management with graduate study in computer and information technology at Penn."
+      content="Laura Chen, a Toronto-based designer and AI builder with six years in spatial design and project delivery, is pursuing UPenn MACS online from Toronto."
     />
     <link rel="icon" href="lc.svg" />
     <link
@@ -15,11 +15,11 @@
       type="font/woff2"
       crossorigin
     />
-    <title>Laura Chen — Product Designer &amp; AI Builder</title>
+    <title>Laura Chen — Designer &amp; AI Builder</title>
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body class="index">
-    <header id="page-top">
+  <body id="page-top" class="index">
+    <header>
       <a class="logo" href="./" aria-label="L — Laura Chen home">L</a>
       <button class="menu" aria-expanded="false" aria-controls="primary">
         Menu
@@ -31,39 +31,51 @@
     </header>
     <main>
       <section class="hero">
-        <p class="eyebrow">
-          Product Designer &amp; AI Builder <span>/</span> Toronto
-        </p>
-        <h1>
-          <span>Laura</span>
-          <span>Chen<i class="stop" aria-hidden="true"></i></span>
-        </h1>
-        <div class="statement">
-          <h2>
-            I design thoughtful digital
-            <span class="phrase">experiences—</span>and build them into working
-            products.
-          </h2>
-          <p>
-            With six years in spatial design and project management, I bring a
-            designer’s eye and hands-on experience navigating real-world
-            constraints. Now pursuing my MCIT at the University of Pennsylvania,
-            I’m exploring how AI can help people create, work, and make
-            decisions.
-          </p>
-          <div class="actions">
-            <a class="pill primary" href="#work">See my work</a
-            ><a class="pill" href="#contact">Contact</a>
+        <div class="cover">
+          <div class="lead">
+            <p class="eyebrow">
+              Designer &amp; AI Builder <span>/</span> Toronto
+            </p>
+            <h1>
+              <span>Laura</span>
+              <span>Chen<i class="stop" aria-hidden="true"></i></span>
+            </h1>
+            <h2>
+              I design and build AI tools for decisions people make together.
+            </h2>
+            <div class="actions">
+              <a class="pill primary" href="#work">See my work</a
+              ><a class="pill" href="#about">About me</a>
+            </div>
           </div>
+          <a
+            href="alignspace.html"
+            class="cover-art"
+            aria-label="01 / AlignSpace — explore the UPenn SPARC team prototype"
+          >
+            <img
+              src="10.png"
+              alt="AlignSpace kitchen with selectable finishes"
+              width="338"
+              height="698"
+              fetchpriority="high" />
+            <span>01 / AlignSpace <i class="arrow" aria-hidden="true"></i></span
+          ></a>
         </div>
+        <a class="cue" href="#work"
+          >Scroll to projects <span aria-hidden="true">↓</span></a
+        >
         <dl class="facts">
           <div>
             <dt>6 years</dt>
-            <dd>Spatial design &amp; project management</dd>
+            <dd>Spatial design &amp; project delivery</dd>
           </div>
           <div>
-            <dt>UPenn MCIT</dt>
-            <dd>Computer &amp; Information Technology</dd>
+            <dt>UPenn MACS</dt>
+            <dd>
+              Master of Applied Science in Computer Science (online, from
+              Toronto)
+            </dd>
           </div>
           <div>
             <dt>Product design</dt>
@@ -76,42 +88,47 @@
         </dl>
       </section>
       <section id="work" aria-label="Selected work">
-        <a class="feature" href="alignspace.html">
-          <div class="art" aria-hidden="true">
-            <img src="10.png" alt="" width="338" height="698" />
-          </div>
+        <div class="work-head">
+          <h2>Selected work</h2>
+          <p>UPenn SPARC · Academic team projects · No real users</p>
+        </div>
+        <a class="feature flagship" href="alignspace.html">
           <div class="caption">
-            <small>01 &nbsp; / &nbsp; 2026</small>
-            <h2>AlignSpace</h2>
+            <small>01 / 2026</small>
+            <h3>AlignSpace</h3>
             <p>
               Helping clients turn design preferences into a renovation brief.
             </p>
             <small>Product design / Frontend development / AI workflow</small>
-            <span>View case study <i aria-hidden="true"></i></span></div
-        ></a>
-        <a class="feature paper" href="resumix.html">
-          <div class="art" aria-hidden="true">
-            <div class="page under">
-              <small>Original</small><strong>Experience</strong>
-              <hr />
-              Wrote guides to help people get started with the app.
-            </div>
-            <div class="page">
-              <small>Illustrative example</small><strong>Experience</strong>
-              <hr />
-              Wrote <mark>getting-started guides</mark> for the app.
-              <hr />
-              <small>Review before export</small>
-            </div>
+            <span>View case study <i aria-hidden="true"></i></span>
           </div>
-          <div class="caption">
-            <small>02 &nbsp; / &nbsp; 2025</small>
-            <h2>Resumix</h2>
+          <div class="art" aria-hidden="true">
+            <img src="hd005.webp" alt="" /><img src="hd009.webp" alt="" /></div
+        ></a>
+        <a class="feature paper" href="resumix.html"
+          ><div class="caption">
+            <small>02 / 2025</small>
+            <h3>Resumix</h3>
             <p>
               An AI-assisted résumé workflow built around review and revision.
             </p>
             <small>Interaction design / Streamlit / Python</small>
-            <span>View case study <i aria-hidden="true"></i></span></div
+            <span class="todo"
+              >[TODO: screenshots + content to be provided]</span
+            ><span>View project <i aria-hidden="true"></i></span></div
+        ></a>
+        <a class="feature fitness" href="sweat-syntax.html"
+          ><div class="caption">
+            <small>03 / 2024</small>
+            <h3>Sweat &amp; Syntax</h3>
+            <p>
+              An AI personal fitness coach. I worked on the frontend and agent
+              logic.
+            </p>
+            <small>React / AI agents / LLMs</small>
+            <span class="todo"
+              >[TODO: screenshots + content to be provided]</span
+            ><span>View project <i aria-hidden="true"></i></span></div
         ></a>
       </section>
       <section id="about" aria-labelledby="about-title">
@@ -123,10 +140,10 @@
           </h2>
           <div class="bio-copy">
             <p>
-              My background spans spatial design, project management, and now
-              computer science. Across six years of practice, I’ve learned to
-              turn loosely defined needs into concrete proposals, navigate
-              competing constraints, and carry ideas through to execution.
+              I spent six years in spatial design and project delivery, turning
+              loosely defined needs into concrete proposals and seeing them
+              through to execution. I’ve worked as a project manager at iHome
+              since 2024.
             </p>
             <p>
               Today, I bring that experience to digital products. I enjoy
@@ -146,16 +163,16 @@
             <div>
               <dt>Now</dt>
               <dd>
-                Pursuing the Master of Computer and Information Technology at
-                the University of Pennsylvania.
+                UPenn MACS — Master of Applied Science in Computer Science
+                (online, from Toronto).
               </dd>
             </div>
             <div>
               <dt>Background</dt>
               <dd>
-                Spatial design and project management, with experience at B+H
-                Architects, Ting Studio, and iHome. B.Des in Interior Design
-                from OCAD University.
+                Project manager at iHome since 2024, with experience at B+H
+                Architects and Ting Studio. B.Des in Interior Design from OCAD
+                University.
               </dd>
             </div>
             <div>
@@ -194,7 +211,8 @@
         </div>
         <div>
           <small>Selected work</small><a href="alignspace.html">AlignSpace</a
-          ><a href="resumix.html">Resumix</a>
+          ><a href="resumix.html">Resumix</a
+          ><a href="sweat-syntax.html">Sweat &amp; Syntax</a>
         </div>
       </div>
       <div class="credit">
