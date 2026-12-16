@@ -711,7 +711,7 @@ body:has(dialog[open]) {
 }
 .opening > div:first-child p,
 .intro p {
-  color: var(--ink);
+  color: #80573f;
   font:
     500 clamp(25px, 2.5vw, 56px)/1.12 Archivo,
     Arial,
@@ -747,7 +747,7 @@ body:has(dialog[open]) {
 .pathway {
   margin: 0;
   padding-block: 3.5vw;
-  background: #eae9e3;
+  background: #eee6da;
   border: none;
 }
 .pathway li,
@@ -772,11 +772,11 @@ body:has(dialog[open]) {
   letter-spacing: 0.06em;
 }
 #steps a {
-  color: #474741;
+  color: #504941;
 }
 #steps a[aria-current] {
-  border-color: var(--acid);
-  color: #111;
+  border-color: #edc9a7;
+  color: #28231e;
 }
 .rail select {
   background: var(--paper);
@@ -813,7 +813,7 @@ body:has(dialog[open]) {
   gap: 3vw;
 }
 .chapter:nth-child(even) .gallery {
-  background: #e1e4de;
+  background: #e4e3da;
 }
 .shot span {
   line-height: 1.35;
@@ -853,7 +853,7 @@ body:has(dialog[open]) {
   margin: 0;
   padding: 5vw var(--pad);
   border-radius: 0;
-  background: #dce6eb;
+  background: #e3e5dc;
 }
 .review legend,
 .choices strong {
@@ -874,8 +874,8 @@ body:has(dialog[open]) {
   background: var(--ink);
 }
 .review-actions button:disabled {
-  color: #4a4c49;
-  background: #c6d0d4;
+  color: #484e42;
+  background: #cbd0c1;
 }
 .review-actions button[type="reset"] {
   background: none;
@@ -952,7 +952,7 @@ body:has(dialog[open]) {
 }
 .review > small,
 .choices span {
-  color: #343d40;
+  color: #343d2b;
 }
 @media (min-width: 1001px) {
   .gallery {

@@ -11,10 +11,10 @@
   font-display: swap;
 }
 :root {
-  --ink: #141412;
-  --paper: #f4f3ef;
-  --acid: #e5e84d;
-  --rule: #d0cfc9;
+  --ink: #28231e;
+  --paper: #faf8f3;
+  --acid: #a16845;
+  --rule: #d8d1c7;
   --pad: 3.2vw;
   --mono: 500 11.5px/1.35 "DM Mono", monospace;
   --ease: cubic-bezier(0.22, 0.68, 0.23, 1);
@@ -32,8 +32,8 @@ body {
     sans-serif;
 }
 ::selection {
-  color: #111;
-  background: #ebee76;
+  color: #28231e;
+  background: #ecd8bd;
 }
 a,
 button {
@@ -53,7 +53,7 @@ button:disabled {
   cursor: default;
 }
 :focus-visible {
-  outline: 3px solid #1661b1;
+  outline: 3px solid #995128;
   outline-offset: 4px;
 }
 h1,
@@ -193,7 +193,7 @@ header nav a:is(:hover, :focus-visible, [aria-current]):after {
 }
 .statement p {
   font-size: 15px;
-  color: #484845;
+  color: #504941;
   max-width: 38ch;
 }
 .actions {
@@ -219,9 +219,9 @@ header nav a:is(:hover, :focus-visible, [aria-current]):after {
   color: white;
 }
 .primary:hover {
-  color: var(--ink);
-  background: var(--acid);
-  border-color: var(--acid);
+  color: white;
+  background: #80573f;
+  border-color: #80573f;
 }
 .facts {
   display: grid;
@@ -244,16 +244,16 @@ header nav a:is(:hover, :focus-visible, [aria-current]):after {
 }
 .facts dd {
   margin-top: 10px;
-  color: #555550;
+  color: #665c50;
   max-width: 34ch;
 }
 #work {
   display: flex;
   min-height: clamp(610px, 86svh, 1000px);
-  background: #151513;
+  background: #302820;
 }
 .feature {
-  --tone: var(--acid);
+  --tone: #ddb78e;
   position: relative;
   display: flex;
   align-items: end;
@@ -279,8 +279,8 @@ header nav a:is(:hover, :focus-visible, [aria-current]):after {
   content: "";
   background: linear-gradient(
     transparent 28%,
-    rgba(9, 8, 6, 0.48) 60%,
-    rgba(9, 8, 6, 0.94)
+    rgba(35, 23, 13, 0.48) 60%,
+    rgba(35, 23, 13, 0.94)
   );
 }
 .art {
@@ -300,11 +300,11 @@ header nav a:is(:hover, :focus-visible, [aria-current]):after {
   filter: drop-shadow(8px 15px 20px #0006);
 }
 .paper {
-  --tone: #a5c6d7;
+  --tone: #c5c8b6;
   flex-grow: 1;
 }
 .paper .art {
-  background: #a3bcca;
+  background: #e3e5dc;
   overflow: hidden;
   container-type: inline-size;
 }
@@ -315,9 +315,9 @@ header nav a:is(:hover, :focus-visible, [aria-current]):after {
   width: min(54%, 430px);
   aspect-ratio: 0.76;
   padding: 5%;
-  background: #fffef8;
-  color: #191916;
-  box-shadow: 4px 10px 30px #14222d39;
+  background: #fffdfa;
+  color: #30382c;
+  box-shadow: 4px 10px 30px #30282039;
   transform: rotate(9deg);
   font-size: clamp(15px, 3cqw, 24px);
   line-height: 1.3;
@@ -343,7 +343,7 @@ header nav a:is(:hover, :focus-visible, [aria-current]):after {
   margin: 7% 0;
 }
 mark {
-  background: #e4ed9b;
+  background: #dfe9c7;
 }
 .caption {
   padding: clamp(26px, 3vw, 64px);
@@ -427,7 +427,7 @@ mark {
   border-radius: 0;
   padding: 20px 0 8px;
   text-align: left;
-  border-top: 1px solid #969690;
+  border-top: 1px solid #a59b8e;
 }
 [role="tab"]:after {
   content: "";
@@ -527,13 +527,13 @@ footer {
 }
 .closing small,
 .credit {
-  color: #c5c4bc;
+  color: #e2d5c7;
 }
 footer a:hover {
-  color: var(--acid);
+  color: #edc9a7;
 }
 .credit {
-  border-top: 1px solid #52514d;
+  border-top: 1px solid #645346;
   justify-content: space-between;
   padding-top: 16px;
 }
@@ -922,7 +922,7 @@ dialog button {
   }
 }
 footer :focus-visible {
-  outline-color: var(--acid);
+  outline-color: #edc9a7;
 }
 .feature:focus-visible .caption span {
   text-decoration: underline;
@@ -938,3 +938,6 @@ footer :focus-visible {
     padding-inline: 18px;
   }
 }
+
+.statement h2, .profile dt, .eyebrow, .facts dt { color: #80573f; }
+footer { background: #302820; }
