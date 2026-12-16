@@ -1,34 +1,82 @@
-document.body.insertAdjacentHTML(
-  "beforeend",
-  '<footer><a href="mailto:laurachen1129@gmail.com">laurachen1129@gmail.com</a><a href="https://www.linkedin.com/in/huyu-chen">LinkedIn</a><a href="https://github.com/labot1129">GitHub</a></footer>',
-);
-const canvas = document.querySelector("canvas");
-if (canvas) {
-  function wave() {
-    const w = canvas.clientWidth,
-      h = canvas.clientHeight,
-      c = canvas.getContext("2d");
-    canvas.width = w * 2;
-    canvas.height = h * 2;
-    c.scale(2, 2);
-    for (let j = 0; j < 155; j++) {
-      let t = j / 154;
-      c.beginPath();
-      for (let k = 0; k <= 460; k++) {
-        let x = k / 460,
-          y =
-            0.52 +
-            0.18 * Math.sin(x * 7 - 1.2 + t * 3.6) +
-            0.11 * Math.cos(x * 11 + 1.4 - t * 3) +
-            0.18 * (t - 0.5) +
-            0.08 * Math.sin(6 * t + x * 5);
-        c.lineTo(x * w, y * h);
-      }
-      c.strokeStyle =
-        "rgba(128,76,39," + (0.34 + 0.35 * Math.cos(t * 6) ** 2) + ")";
-      c.lineWidth = 0.52;
-      c.stroke();
-    }
+const menu = document.querySelector(".menu");
+const header = menu.closest("header");
+function showMenu(open) {
+  menu.setAttribute("aria-expanded", String(open));
+  menu.textContent = open ? "Close" : "Menu";
+}
+function closeMenu() {
+  showMenu(false);
+}
+menu.onclick = () => showMenu(menu.getAttribute("aria-expanded") !== "true");
+window.matchMedia("(max-width:760px)").addEventListener("change", closeMenu);
+document.addEventListener("click", (event) => {
+  if (!menu.contains(event.target)) closeMenu();
+});
+header.addEventListener("focusout", (event) => {
+  if (event.relatedTarget && !header.contains(event.relatedTarget)) closeMenu();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+    closeMenu();
+    menu.focus();
   }
-  new ResizeObserver(wave).observe(canvas);
+});
+const tabs = [...document.querySelectorAll("[role=tab]")];
+function selectStep(selected) {
+  for (const tab of tabs) {
+    const active = tab === selected;
+    tab.setAttribute("aria-selected", String(active));
+    tab.tabIndex = active ? 0 : -1;
+    document.getElementById(tab.getAttribute("aria-controls")).hidden = !active;
+  }
+}
+tabs.forEach((tab, i) => {
+  tab.onclick = () => selectStep(tab);
+  tab.onkeydown = (e) => {
+    const count = tabs.length;
+    const target = {
+      ArrowLeft: (i + count - 1) % count,
+      ArrowRight: (i + 1) % count,
+      Home: 0,
+      End: count - 1,
+    }[e.key];
+    if (target === undefined) return;
+    e.preventDefault();
+    selectStep(tabs[target]);
+    tabs[target].focus();
+  };
+});
+if (document.body.classList.contains("index")) {
+  const sections = [...document.querySelectorAll(".hero,#work,#about,footer")];
+  const items = document.querySelectorAll("#primary a");
+  function indicate() {
+    let index = 0;
+    sections.forEach((section, i) => {
+      if (section.getBoundingClientRect().top < innerHeight * 0.35) index = i;
+    });
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 1)
+      index = 3;
+    items.forEach((item, i) =>
+      i === index
+        ? item.setAttribute("aria-current", "location")
+        : item.removeAttribute("aria-current"),
+    );
+  }
+  indicate();
+  window.addEventListener("scroll", indicate, { passive: true });
+}
+if ("IntersectionObserver" in window) {
+  const enter = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries)
+        if (entry.isIntersecting) {
+          entry.target.classList.add("entered");
+          enter.unobserve(entry.target);
+        }
+    },
+    { threshold: 0.06 },
+  );
+  document
+    .querySelectorAll(".art,.caption,#about h2,.gallery")
+    .forEach((el) => enter.observe(el));
 }

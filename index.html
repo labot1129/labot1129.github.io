@@ -8,116 +8,269 @@
       content="Laura Chen, Product Designer and AI Builder at UPenn MCIT. Selected work in AI-assisted renovation planning and résumé review."
     />
     <link rel="icon" href="lc.svg" />
+    <link
+      rel="preload"
+      href="fonts/archivo.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <title>Laura Chen — Selected Work</title>
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
-    <header>
-      <a class="logo" href="./" aria-label="LC — Laura Chen home">LC</a>
-      <nav>
-        <a href="#work">Work</a><a href="#about">About</a
-        ><a href="https://github.com/labot1129">GitHub</a
-        ><a class="pill" href="mailto:laurachen1129@gmail.com">Get in touch</a>
+  <body class="index">
+    <header id="page-top">
+      <a class="logo" href="./" aria-label="L — Laura Chen home">L</a>
+      <button class="menu" aria-expanded="false" aria-controls="primary">
+        Menu
+      </button>
+      <nav id="primary" aria-label="Main">
+        <a href="./">Home</a><a href="#work">See my work</a
+        ><a href="#about">About</a><a href="#contact">Contact</a>
       </nav>
     </header>
     <main>
       <section class="hero">
-        <canvas aria-hidden="true"></canvas>
-        <div>
-          <h1>Laura Chen</h1>
-          <h2>Product Designer <i>&</i> AI Builder</h2>
-          <p>
-            I spent six years designing spaces and managing projects. Now I
-            build AI tools that help people compare options, from kitchen
-            finishes to résumé edits.
-          </p>
-          <small>UPenn MCIT &nbsp; · &nbsp; Toronto, Canada</small>
+        <p class="eyebrow">
+          Product Designer &amp; AI Builder <span>/</span> Toronto
+        </p>
+        <h1>
+          <span>Laura</span>
+          <span>Chen<i class="stop" aria-hidden="true"></i></span>
+        </h1>
+        <div class="statement">
+          <h2>
+            I design and build AI tools for decisions people make together.
+          </h2>
+          <div>
+            <p>
+              Six years in spatial design taught me to ask what a client means
+              by “warm.” Now I turn those conversations into working interfaces.
+            </p>
+            <div class="actions">
+              <a class="pill primary" href="#work">See my work</a
+              ><a class="pill" href="#contact">Contact</a>
+            </div>
+          </div>
         </div>
+        <dl class="facts">
+          <div>
+            <dt>6 years</dt>
+            <dd>Spatial design &amp; project management</dd>
+          </div>
+          <div>
+            <dt>UPenn MCIT</dt>
+            <dd>Computer &amp; Information Technology</dd>
+          </div>
+          <div>
+            <dt>Product design</dt>
+            <dd>Human–AI interaction &amp; PropTech</dd>
+          </div>
+          <div>
+            <dt>Design engineering</dt>
+            <dd>React, Next.js &amp; Python</dd>
+          </div>
+        </dl>
       </section>
-      <section id="work">
-        <h3>Selected work</h3>
-        <a class="feature" href="alignspace.html"
-          ><div>
-            <small
-              >Product design &nbsp; / &nbsp; Frontend &nbsp; / &nbsp;
-              2026</small
-            >
+      <section id="work" aria-label="Selected work">
+        <a class="feature" href="alignspace.html">
+          <div class="art" aria-hidden="true">
+            <img src="10.png" alt="" width="338" height="698" />
+          </div>
+          <div class="caption">
+            <small>01 &nbsp; / &nbsp; 2026</small>
             <h2>AlignSpace</h2>
-            <p>
-              A homeowner picks a finish. The budget changes. I built the client
-              and designer views that connect those decisions.
-            </p>
-            <span
-              >View case study <i class="arrow" aria-hidden="true"></i
-            ></span>
-          </div>
-          <aside>
-            <img src="10.png" alt="Kitchen finishes tagged in a room" /><img
-              src="12.png"
-              alt="Material selection interface"
-            /></aside
-        ></a>
-        <a class="feature paper" href="resumix.html"
-          ><div>
+            <p>From a room photo to a renovation brief</p>
             <small
-              >AI workflow &nbsp; / &nbsp; Frontend &nbsp; / &nbsp; 2025</small
+              >Product design &nbsp; / &nbsp; Frontend &nbsp; / &nbsp; AI</small
             >
-            <h2>Resumix</h2>
-            <p>
-              I built a review step that keeps AI edits out of the final PDF
-              until the candidate has made a choice for every section.
-            </p>
-            <span
-              >View case study <i class="arrow" aria-hidden="true"></i
-            ></span>
+            <span>View case study <i aria-hidden="true"></i></span></div
+        ></a>
+        <a class="feature paper" href="resumix.html">
+          <div class="art" aria-hidden="true">
+            <div class="page under">
+              <small>Original</small><strong>Experience</strong>
+              <hr />
+              Coordinated contractors on residential projects.
+              <hr />
+              Skills
+              <hr />
+              Project planning
+            </div>
+            <div class="page">
+              <small>Sample edit</small><strong>Experience</strong>
+              <hr />
+              Coordinated suppliers and contractors
+              <mark>across two townhouse blocks.</mark>
+              <hr />
+              <small>Review before export</small>
+            </div>
           </div>
-          <aside>
-            <article>
-              Experience
-              <hr />
-              <b>Project Manager</b><br />Coordinated residential projects with
-              clients and contractors.
-              <hr />
-              <b>Education</b>
-              <hr />
-            </article>
-            <article>
-              Sample edit
-              <hr />
-              <b>Project Manager</b><br /><mark
-                >Coordinated clients, suppliers and trades across two townhouse
-                blocks.</mark
-              >
-            </article>
-          </aside></a
-        >
+          <div class="caption">
+            <small>02 &nbsp; / &nbsp; 2025</small>
+            <h2>Resumix</h2>
+            <p>A résumé edit you can check before export</p>
+            <small
+              >AI workflow &nbsp; / &nbsp; Streamlit &nbsp; / &nbsp;
+              Python</small
+            >
+            <span>View case study <i aria-hidden="true"></i></span></div
+        ></a>
       </section>
       <section id="about">
-        <h3>About me</h3>
-        <div>
-          <h2>From spaces <i>to systems.</i></h2>
-          <p>
-            I started in interiors, working on corporate headquarters in
-            Shanghai and homes in Toronto. A floor plan, a material sample and a
-            budget can each tell a different story about the same room. My job
-            was to help people see how they fit together.
-          </p>
-          <p>
-            I’m now studying Computer and Information Technology at the
-            University of Pennsylvania. I’m looking for internship and co-op
-            roles in product design and design engineering, especially where AI
-            meets creative work or the built environment.
-          </p>
-          <p>
-            My design background spans OCAD University, B+H Architects, Ting
-            Studio and project management at iHome.
-          </p>
-          <a class="source" href="mailto:laurachen1129@gmail.com"
-            >Get in touch <i class="arrow" aria-hidden="true"></i
-          ></a>
+        <h2>
+          I started with floor plans.<br />Now I build interfaces<i
+            class="stop"
+            aria-hidden="true"
+          ></i>
+        </h2>
+        <p>
+          In Shanghai, I worked on corporate headquarters. In Toronto, I worked
+          on homes. A client could point to a photo and say “I love this
+          kitchen.” My job was to find out which parts they meant, what would
+          fit and what they could afford.
+        </p>
+        <div class="process">
+          <div>
+            <small>Inside AlignSpace</small>
+            <h3>How I turned that conversation into a product</h3>
+          </div>
+          <div>
+            <div role="tablist" aria-label="AlignSpace design decisions">
+              <button
+                role="tab"
+                id="stage1"
+                aria-label="01 — Start with the room"
+                aria-selected="true"
+                aria-controls="story1"
+              >
+                01
+              </button>
+              <button
+                role="tab"
+                id="stage2"
+                aria-label="02 — Let the client choose"
+                aria-selected="false"
+                aria-controls="story2"
+                tabindex="-1"
+              >
+                02
+              </button>
+              <button
+                role="tab"
+                id="stage3"
+                aria-label="03 — Price a swap"
+                aria-selected="false"
+                aria-controls="story3"
+                tabindex="-1"
+              >
+                03
+              </button>
+              <button
+                role="tab"
+                id="stage4"
+                aria-label="04 — Show open decisions"
+                aria-selected="false"
+                aria-controls="story4"
+                tabindex="-1"
+              >
+                04
+              </button>
+            </div>
+            <div id="story1" role="tabpanel" aria-labelledby="stage1">
+              <h4>Start with the room</h4>
+              <p>
+                I paired quick choices with typed answers. A client can name a
+                mood in a tap and explain a tricky layout in their own words.
+              </p>
+              <a href="alignspace.html#intake">See the intake</a>
+            </div>
+            <div id="story2" role="tabpanel" aria-labelledby="stage2" hidden>
+              <h4>Let the client choose</h4>
+              <p>
+                I turned six AI-ranked directions into cards. The client picks
+                one before the service assembles a material package.
+              </p>
+              <a href="alignspace.html#directions">Compare directions</a>
+            </div>
+            <div id="story3" role="tabpanel" aria-labelledby="stage3" hidden>
+              <h4>Put a price on a swap</h4>
+              <p>
+                I connected each finish to the shared estimate so a client can
+                see what choosing a different fixture leaves in the budget.
+              </p>
+              <a href="alignspace.html#budget">Try the budget example</a>
+            </div>
+            <div id="story4" role="tabpanel" aria-labelledby="stage4" hidden>
+              <h4>Keep open questions visible</h4>
+              <p>
+                I brought confirmed selections and pending decisions into one
+                summary. The designer can see what still needs a conversation.
+              </p>
+              <a href="alignspace.html#handoff">Review the handoff</a>
+            </div>
+          </div>
+        </div>
+        <div class="profile">
+          <small>At a glance</small>
+          <dl>
+            <div>
+              <dt>Now</dt>
+              <dd>
+                Studying Computer and Information Technology at the University
+                of Pennsylvania.
+              </dd>
+            </div>
+            <div>
+              <dt>Background</dt>
+              <dd>
+                OCAD University, B+H Architects, Ting Studio and project
+                management at iHome.
+              </dd>
+            </div>
+            <div>
+              <dt>Looking for</dt>
+              <dd>
+                Internship and co-op roles in product design and design
+                engineering, especially in creative AI and the built
+                environment.
+              </dd>
+            </div>
+            <div>
+              <dt>Based in</dt>
+              <dd>Toronto, Canada</dd>
+            </div>
+          </dl>
         </div>
       </section>
     </main>
+    <footer id="contact">
+      <div class="closing">
+        <div>
+          <h2>
+            Let’s talk about<br />working together<i
+              class="stop"
+              aria-hidden="true"
+            ></i>
+          </h2>
+          <a class="email" href="mailto:laurachen1129@gmail.com"
+            >laurachen1129@gmail.com</a
+          >
+        </div>
+        <div>
+          <small>Connect</small
+          ><a href="https://www.linkedin.com/in/huyu-chen">LinkedIn</a
+          ><a href="https://github.com/labot1129">GitHub</a>
+        </div>
+        <div>
+          <small>Selected work</small><a href="alignspace.html">AlignSpace</a
+          ><a href="resumix.html">Resumix</a>
+        </div>
+      </div>
+      <div class="credit">
+        <small>© 2026 Laura Chen</small><a href="#page-top">Back to top ↑</a>
+      </div>
+    </footer>
     <script src="site.js"></script>
   </body>
 </html>
