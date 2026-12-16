@@ -21,31 +21,6 @@ document.addEventListener("keydown", (event) => {
     menu.focus();
   }
 });
-const tabs = [...document.querySelectorAll("[role=tab]")];
-function selectStep(selected) {
-  for (const tab of tabs) {
-    const active = tab === selected;
-    tab.setAttribute("aria-selected", String(active));
-    tab.tabIndex = active ? 0 : -1;
-    document.getElementById(tab.getAttribute("aria-controls")).hidden = !active;
-  }
-}
-tabs.forEach((tab, i) => {
-  tab.onclick = () => selectStep(tab);
-  tab.onkeydown = (e) => {
-    const count = tabs.length;
-    const target = {
-      ArrowLeft: (i + count - 1) % count,
-      ArrowRight: (i + 1) % count,
-      Home: 0,
-      End: count - 1,
-    }[e.key];
-    if (target === undefined) return;
-    e.preventDefault();
-    selectStep(tabs[target]);
-    tabs[target].focus();
-  };
-});
 if (document.body.classList.contains("index")) {
   const sections = [...document.querySelectorAll(".hero,#work,#about,footer")];
   const items = document.querySelectorAll("#primary a");

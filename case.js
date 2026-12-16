@@ -11,7 +11,7 @@ const screens = [
     "Intake",
     "How do you ask for a feeling?",
     "“Warm minimal” is a useful answer to a question about mood. It tells us very little about how much room there is for a new island.",
-    "I paired short choices with typed answers. The guided conversation asks about the room, the goal, the mood, the size and the budget. Those answers give the recommendation service a consistent brief.",
+    "I paired quick choices with typed answers so a client can name a mood in a tap and explain a tricky layout in their own words. Together with the room, goal, size and budget, those answers form the brief for the recommendation service.",
     [11, "Guided questions"],
     [1, "Matching preferences"],
   ],
