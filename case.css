@@ -1053,3 +1053,40 @@ html {
     padding-block: 28px;
   }
 }
+
+.role {
+  margin-top: 26px;
+  max-width: 46ch;
+  line-height: 1.45;
+}
+.role small {
+  display: block;
+  margin-bottom: 6px;
+}
+.contributions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4vw;
+  margin-inline: var(--pad);
+  border-top: 1px solid var(--rule);
+  padding-block: clamp(24px, 2.5vw, 48px);
+}
+.contributions h2 {
+  font:
+    600 clamp(20px, 1.7vw, 36px)/1.15 Archivo,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.035em;
+  margin: 0 0 10px;
+}
+.contributions p {
+  font-size: clamp(16px, 1.16vw, 23px);
+  line-height: 1.45;
+  margin: 0;
+}
+@media (max-width: 850px) {
+  .contributions {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}

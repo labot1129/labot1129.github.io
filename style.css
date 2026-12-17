@@ -163,35 +163,60 @@ html {
 }
 .cover-art {
   display: grid;
-  place-items: center;
-  background: url(room.png) 62% center/cover;
+  grid-template-columns: repeat(2, minmax(0, min(18vw, 30svh, 330px)));
+  align-content: center;
+  justify-content: center;
+  gap: 7%;
+  background: #eae5d9;
+  padding: 36px 4% 26px;
+}
+.cover-art a {
+  display: block;
+  text-align: center;
+  font: var(--mono);
+  font-size: clamp(11px, 1vw, 15px);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.device {
+  display: block;
   position: relative;
   overflow: hidden;
+  aspect-ratio: 1/2.16;
+  border-radius: 14% / 6.5%;
+  box-shadow:
+    0 0 0 4px #302c29,
+    0 14px 22px #42281123;
+  margin-bottom: 22px;
+  transition: transform 0.4s var(--ease);
 }
-.cover-art img {
+.device img {
   position: absolute;
-  height: 79%;
-  width: auto;
-  transform: rotate(7deg);
-  filter: drop-shadow(10px 16px 18px #20140c80);
-  transition: transform 0.65s var(--ease);
+  width: 113.25%;
+  height: 105.79%;
+  top: -3.41%;
+  left: -4.97%;
 }
-.cover-art:is(:hover, :focus-visible) img {
-  transform: rotate(4deg) scale(1.035);
+.cover-art a + a img {
+  width: 113.35%;
+  height: 103.56%;
+  top: -1.78%;
+  left: -6.55%;
 }
-.cover-art span,
+.cover-art a:is(:hover, :focus-visible) .device {
+  transform: translateY(-5px);
+}
+.lead h2 {
+  text-wrap: balance;
+}
+.eyebrow {
+  flex-wrap: wrap;
+}
 .cue,
 .work-head p {
   font: var(--mono);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-}
-.cover-art span {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  background: var(--paper);
-  padding: 12px 18px;
 }
 .cue {
   display: flex;
@@ -323,7 +348,7 @@ html {
   isolation: isolate;
 }
 .feature:focus-visible,
-.cover-art:focus-visible {
+.cover-art a:focus-visible {
   outline-offset: -5px;
 }
 .flagship {
@@ -597,14 +622,11 @@ footer a:hover {
     font-size: 13px;
   }
   .cover-art {
-    height: clamp(285px, 82vw, 415px);
+    grid-template-columns: repeat(2, minmax(0, 187px));
+    padding: 28px 7% 20px;
   }
-  .cover-art img {
-    height: 84%;
-  }
-  .cover-art span {
-    font-size: 11px;
-    padding: 8px;
+  .eyebrow {
+    letter-spacing: 0.025em;
   }
   .work-head {
     padding-block: 26px;
@@ -993,7 +1015,14 @@ footer {
     border-left: 0;
     padding-left: 0;
   }
-  .cover-art img {
-    height: 72%;
+}
+.lead h2 span {
+  white-space: nowrap;
+}
+@media (min-width: 761px) and (max-width: 980px) {
+  .eyebrow {
+    gap: 6px;
+    font-size: clamp(11px, 1.4vw, 13px);
+    letter-spacing: 0.025em;
   }
 }
