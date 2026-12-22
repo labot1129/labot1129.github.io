@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Resumix · Résumé workspace</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header>
+      <a
+        class="brand"
+        aria-label="Back to Resumix case study"
+        href="../resumix.html#example-review"
+      >
+        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M3 14 21 5l16 6-18 9z" fill="#fff9ec" />
+          <path
+            d="m3 21 16 6 18-9M3 28l16 6 18-9"
+            stroke="#c4cf9d"
+            stroke-width="4"
+          /></svg
+        >Resumix
+      </a>
+      <nav aria-label="Workflow"></nav>
+      <button id="reset">Start over</button>
+    </header>
+    <main></main>
+    <div id="status" role="status"></div>
+    <dialog>
+      <h2>Start over?</h2>
+      <p>This clears your choices for this résumé.</p>
+      <form method="dialog">
+        <button>Cancel</button
+        ><button value="reset" class="solid">Start over</button>
+      </form>
+    </dialog>
+    <script src="icons.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

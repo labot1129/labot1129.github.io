@@ -22,18 +22,18 @@
   <body id="page-top" class="resumix">
     <a class="skip" href="#chapter-menu">Skip to chapters</a>
     <header>
-      <a class="logo" href="./" aria-label="L — Laura Chen home">L</a>
+      <a class="logo" href="index.html" aria-label="L — Laura Chen home">L</a>
       <button class="menu" aria-expanded="false" aria-controls="primary">
         Menu
       </button>
       <nav id="primary" aria-label="Main">
-        <a href="./">Home</a><a href="./#work">See my work</a
-        ><a href="./#about">About</a><a href="#contact">Contact</a>
+        <a href="index.html">Home</a><a href="index.html#work">See my work</a
+        ><a href="index.html#about">About</a><a href="#contact">Contact</a>
       </nav>
     </header>
     <main>
       <section class="intro">
-        <a href="./#work">All work</a>
+        <a href="index.html#work">All work</a>
         <h1>Resumix</h1>
         <p>
           How can a candidate tailor a résumé without losing control of what it
@@ -42,7 +42,7 @@
         <small
           >02 / 2025 · UPenn SPARC · Academic team project · Frontend
           development</small
-        ><span class="todo">[TODO: screenshots + content to be provided]</span>
+        >
       </section>
       <div class="rail" id="chapter-menu" tabindex="-1">
         <nav id="steps" aria-label="Case study sections">
@@ -51,85 +51,53 @@
         </nav>
         <a class="top" href="#page-top">Back to top</a>
       </div>
-      <section id="example-review" class="review" aria-labelledby="demo-title">
-        <small>Interactive example &nbsp; / &nbsp; Prepared text</small>
-        <h2 id="demo-title">What makes it into the PDF?</h2>
-        <p>
-          Choose one version per section. Which wording makes the same
-          information easier to scan?
-        </p>
-        <form id="example">
-          <fieldset>
-            <legend>01 &nbsp; Experience</legend>
-            <div class="choices">
-              <label
-                ><input type="radio" name="experience" /><span>Original</span
-                ><strong
-                  >Wrote guides to help people get started with the app.</strong
-                ></label
-              >
-              <label
-                ><input type="radio" name="experience" /><span
-                  >Suggested edit</span
-                ><strong
-                  >Wrote <mark>getting-started guides</mark> for the
-                  app.</strong
-                ></label
-              >
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend>02 &nbsp; Skills</legend>
-            <div class="choices">
-              <label
-                ><input type="radio" name="skills" /><span>Original</span
-                ><strong>Writing, editing and planning content.</strong></label
-              >
-              <label
-                ><input type="radio" name="skills" /><span>Suggested edit</span
-                ><strong
-                  ><mark>Content planning</mark>, writing and editing.</strong
-                ></label
-              >
-            </div>
-          </fieldset>
-          <div class="review-actions">
-            <div role="status">
-              <progress
-                max="2"
-                value="0"
-                aria-label="Sections reviewed"
-              ></progress
-              ><span id="remaining"></span>
-            </div>
-            <button type="reset">Reset</button
-            ><button id="preview" disabled type="button">
-              Preview selections
-            </button>
-          </div>
-        </form>
-        <small
-          >This recreation uses two sample sections. The original Streamlit app
-          generates a PDF. Here you can preview the wording without uploading a
-          résumé or calling an AI service.</small
-        >
+      <section
+        id="example-review"
+        class="walkthrough"
+        aria-labelledby="demo-title"
+      >
+        <div>
+          <small>Interactive demo · Sample résumé</small>
+          <h2 id="demo-title">Which version would you send?</h2>
+          <p>
+            In our Streamlit prototype, I worked on the comparison interface and
+            the checks that enable PDF export. The goal was to let candidates
+            accept a stronger sentence without accepting an entire rewrite.
+          </p>
+          <p>
+            Try the Projects section. The suggestion adds details about account
+            settings. If those details don’t match the work, keep the original.
+          </p>
+          <a class="pill primary" href="resumix-demo/index.html"
+            >Try the demo <span aria-hidden="true">↗</span></a
+          >
+          <p class="context">
+            This portfolio demo uses prepared edits and a sample résumé. You can
+            review four sections and print your choices without uploading a
+            file.
+          </p>
+        </div>
+        <a
+          href="resumix-demo/index.html"
+          aria-label="Open the interactive Resumix demo"
+          ><picture
+            ><source
+              media="(max-width:540px)"
+              srcset="resumix-demo/390-03-experience.png" />
+            <img
+              src="resumix-demo/1440-03-experience.png"
+              alt="Original and suggested experience text with changed phrases highlighted" /></picture
+        ></a>
       </section>
-      <dialog id="final-copy" aria-labelledby="final-title">
-        <h2 id="final-title">Your selections</h2>
-        <h3>Experience</h3>
-        <p></p>
-        <h3>Skills</h3>
-        <p></p>
-        <form method="dialog"><button>Back to review</button></form>
-      </dialog>
       <section class="split" id="job">
-        <h3>Why move the job URL?</h3>
+        <h2>Keeping the role in view</h2>
         <div>
           <p>
-            A résumé stays mostly the same across applications. The job posting
-            changes each time. I moved the URL input into the comparison view so
-            candidates could see which role they were tailoring their wording
-            to.
+            A résumé may stay the same across applications while the job posting
+            changes. I added a job URL field to the comparison view so
+            candidates could see the target role alongside their edits. The
+            prototype still reads the URL from the sidebar. I’d connect both
+            fields to one saved value.
           </p>
           <a
             class="source"
@@ -140,20 +108,19 @@
         </div>
       </section>
       <section class="split" id="export">
-        <h3>When is a draft ready?</h3>
+        <h2>When is a draft ready?</h2>
         <div>
           <p>
-            Our team built a workflow for comparing a résumé with a job
-            description. I worked on the Streamlit interface and PDF export. In
-            this example, the shorter version describes the same guides. The
-            candidate can keep the original wording or choose the edit before
-            export.
+            I checked for a final choice in every section before enabling
+            export. The interface lists the remaining decisions so a candidate
+            can go straight to the section they missed.
           </p>
           <p>
-            I checked the session for a final version of each section before
-            enabling export. While a decision is missing, the page shows
-            progress and names the unfinished sections. This catches skipped
-            choices. The candidate still has to check the facts.
+            That check catches skipped sections. It can’t guarantee that the PDF
+            matches the choices. In a local run with sample data, the original
+            exporter fell back to text extracted from the upload. The portfolio
+            demo instead builds a printable preview directly from the selected
+            wording.
           </p>
           <a
             class="source"
@@ -163,13 +130,12 @@
         </div>
       </section>
       <section class="split">
-        <h3>What I’d test next</h3>
+        <h2>What I’d test next</h2>
         <div>
           <p>
             I’d compare a full rewrite with a view that highlights individual
             changes. I’d ask candidates to flag any unsupported claims before
             exporting and observe which view makes those claims easier to catch.
-            This remains a proposed test.
           </p>
         </div>
       </section>
@@ -208,6 +174,5 @@
     </footer>
     <script src="chapters.js"></script>
     <script src="site.js"></script>
-    <script src="review.js"></script>
   </body>
 </html>

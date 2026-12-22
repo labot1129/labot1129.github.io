@@ -408,17 +408,7 @@ html {
 .flagship small {
   color: #f5dfc4;
 }
-.caption .todo,
-.todo {
-  font:
-    500 14px/1.5 "DM Mono",
-    monospace;
-  letter-spacing: 0;
-  text-transform: none;
-  display: block;
-  color: #60422c;
-  margin: 20px 0;
-}
+
 .caption span:last-child {
   display: flex;
   gap: 12px;

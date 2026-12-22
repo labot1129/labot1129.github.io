@@ -1002,9 +1002,7 @@ html {
 #example-review {
   padding-block: clamp(26px, 3vw, 64px);
 }
-.intro .todo {
-  margin: 18px 0 0;
-}
+
 .sweat .intro {
   background: #eee4d6;
 }
@@ -1088,5 +1086,55 @@ html {
   .contributions {
     grid-template-columns: 1fr;
     gap: 22px;
+  }
+}
+.walkthrough {
+  display: grid;
+  grid-template-columns: 36% 59%;
+  gap: 5%;
+  align-items: center;
+}
+.walkthrough h2 {
+  font-size: clamp(36px, 3.65vw, 82px);
+  margin: 20px 0;
+  letter-spacing: -0.045em;
+}
+.walkthrough p {
+  font-size: clamp(17px, 1.25vw, 23px);
+  line-height: 1.45;
+  margin-bottom: 1em;
+}
+.walkthrough .context {
+  font-size: clamp(15px, 1vw, 19px);
+  margin: 18px 0 0;
+  color: #494438;
+}
+.walkthrough img {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px #2c24151a;
+}
+.walkthrough .pill {
+  display: inline-flex;
+  gap: 20px;
+}
+@media (max-width: 1050px) {
+  .walkthrough {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .walkthrough > div {
+    max-width: 72ch;
+  }
+  .walkthrough > a {
+    width: 100%;
+    max-width: 850px;
+    justify-self: center;
+  }
+}
+@media (max-width: 540px) {
+  .walkthrough > a {
+    max-width: 375px;
   }
 }
