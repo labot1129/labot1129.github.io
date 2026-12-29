@@ -127,6 +127,7 @@ body {
   isolation: isolate;
 }
 .phone img {
+  height: auto;
   position: absolute;
   display: block;
   max-width: none;
@@ -453,11 +454,6 @@ body:has(dialog[open]) {
 }
 #viewer :focus-visible {
   outline-color: #f5d59f;
-}
-#designer img {
-  inset: -0.5% !important;
-  width: 101% !important;
-  height: 101% !important;
 }
 @media (max-width: 960px) {
   .try button {
@@ -1137,4 +1133,252 @@ html {
   .walkthrough > a {
     max-width: 375px;
   }
+}
+.case-summary {
+  max-width: 65ch;
+  margin-top: 24px;
+  font-size: clamp(17px, 1.32vw, 24px);
+  line-height: 1.45;
+}
+.sweat .pathway ol {
+  grid-template-columns: repeat(3, 1fr);
+}
+@media (max-width: 760px) {
+  .sweat .pathway ol {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* AlignSpace — the same two roles carry through the walkthrough. */
+.alignspace .opening > div:first-child > p {
+  text-wrap: balance;
+}
+.opening .story {
+  max-width: 62ch;
+  margin-block: 1.5em;
+}
+.alignspace .opening .story p,
+.comparison > p,
+.study p {
+  font:
+    400 clamp(17px, 1.32vw, 24px)/1.45 Archivo,
+    Arial,
+    sans-serif;
+  color: var(--ink);
+  letter-spacing: normal;
+  max-width: none;
+}
+.roles,
+.study figure {
+  margin: 0;
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 245px));
+  gap: 2vw;
+  justify-content: center;
+}
+.roles figcaption {
+  margin: 18px auto 0;
+  max-width: 54ch;
+  text-align: center;
+  color: #594f43;
+  font-size: 16px;
+}
+.contributions {
+  row-gap: 20px;
+}
+#ownership {
+  grid-column: 1/-1;
+}
+.comparison,
+.study {
+  padding-block: clamp(38px, 4vw, 80px);
+}
+.comparison > p {
+  max-width: 72ch;
+  margin: 20px 0 30px;
+}
+.comparison table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+}
+.comparison :is(td, th) {
+  padding: 1em 4vw 1em 0;
+  vertical-align: top;
+  border-top: 1px solid #cfc3b4;
+}
+.comparison tr > :last-child {
+  padding-right: 0;
+}
+.comparison thead th,
+.comparison td small {
+  font: var(--mono);
+  color: #65462f;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+.comparison th:first-child {
+  width: 20%;
+}
+.comparison td {
+  width: 40%;
+}
+.comparison td small {
+  display: none;
+}
+.comparison tbody th {
+  font-weight: 600;
+}
+.study {
+  grid-column: 1/-1;
+  border-top: 1px solid var(--rule);
+  padding-inline: var(--pad);
+}
+.study > div:first-child {
+  display: grid;
+  grid-template-columns: 40% 55%;
+  gap: 5%;
+  align-items: center;
+}
+.study h3 {
+  font-size: clamp(32px, 3vw, 54px);
+}
+.study p {
+  max-width: 62ch;
+}
+.details-grid {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3vw;
+}
+.details-grid .shot {
+  text-align: left;
+  width: 100%;
+}
+.details-grid span {
+  font-weight: 600;
+  font-size: 1.12rem;
+}
+.details-grid figcaption {
+  margin-top: 6px;
+  color: #50473f;
+  max-width: 43ch;
+}
+.crop {
+  aspect-ratio: 1.8;
+  overflow: hidden;
+  background: #191511;
+}
+.crop img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.details-grid .shot:hover span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#detail > img {
+  display: block;
+  margin: auto;
+  width: auto;
+  height: auto;
+  max-width: 96%;
+  max-height: 100%;
+}
+#detail.big > img {
+  width: max(var(--native), 520px);
+  max-width: none;
+  max-height: none;
+}
+.alignspace .phone {
+  box-shadow: 0 14px 22px -10px #38250c66;
+}
+.alignspace .shot:hover .phone {
+  box-shadow: 0 16px 25px -9px #38250c99;
+}
+#budget .cost {
+  border: 1px solid #322a21;
+}
+.try output span:nth-last-child(2) {
+  font-weight: 600;
+}
+.try output b {
+  white-space: nowrap;
+}
+.alignspace .shot,
+.alignspace summary {
+  scroll-margin-block: 14px;
+}
+@media (max-width: 1000px) {
+  .roles {
+    margin: 36px auto 0;
+  }
+  .pair {
+    gap: 6vw;
+  }
+  .study > div:first-child {
+    display: block;
+  }
+  .study p {
+    margin-top: 18px;
+  }
+}
+@media (max-width: 760px) {
+  .comparison thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .comparison :is(table, tbody, tr, tbody th:first-child, td) {
+    display: block;
+    width: 100%;
+  }
+  .comparison tr {
+    border-top: 1px solid #cfc3b4;
+    padding-block: 20px;
+  }
+  .comparison :is(td, th) {
+    border: 0;
+    padding: 0;
+  }
+  .comparison tbody th {
+    font-size: 22px;
+    letter-spacing: -0.035em;
+  }
+  .comparison td small {
+    display: block;
+    margin: 14px 0 4px;
+  }
+  .details-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .details-grid figure {
+    max-width: 480px;
+    margin-inline: auto;
+  }
+  .details-grid .shot {
+    max-width: none;
+  }
+  .roles .shot {
+    width: 100%;
+  }
+  .roles .pair {
+    grid-template-columns: repeat(2, minmax(0, 200px));
+  }
+  .bar span {
+    overflow-wrap: anywhere;
+  }
+}
+.alignspace .opening .story p + p {
+  margin-top: 0.85em;
+}
+#handoff .gallery p {
+  max-width: 330px;
 }

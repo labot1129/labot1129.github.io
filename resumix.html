@@ -35,14 +35,17 @@
       <section class="intro">
         <a href="index.html#work">All work</a>
         <h1>Resumix</h1>
-        <p>
-          How can a candidate tailor a résumé without losing control of what it
-          says?
-        </p>
+        <p>Giving candidates editorial control over AI revisions</p>
         <small
-          >02 / 2025 · UPenn SPARC · Academic team project · Frontend
-          development</small
+          >02 / University of Pennsylvania · SPARC team prototype · May–August
+          2025</small
         >
+        <div class="case-summary">
+          An AI suggestion can read well and still misrepresent a candidate’s
+          work. I designed and built a side-by-side review interface in
+          Streamlit so candidates could evaluate each revision in context and
+          keep the original wording wherever necessary.
+        </div>
       </section>
       <div class="rail" id="chapter-menu" tabindex="-1">
         <nav id="steps" aria-label="Case study sections">
@@ -58,23 +61,22 @@
       >
         <div>
           <small>Interactive demo · Sample résumé</small>
-          <h2 id="demo-title">Which version would you send?</h2>
+          <h2 id="demo-title">Review each claim in context</h2>
           <p>
-            In our Streamlit prototype, I worked on the comparison interface and
-            the checks that enable PDF export. The goal was to let candidates
-            accept a stronger sentence without accepting an entire rewrite.
-          </p>
-          <p>
-            Try the Projects section. The suggestion adds details about account
-            settings. If those details don’t match the work, keep the original.
+            In the sample résumé, the suggested rewrite adds a detail about
+            account settings. Compare the two versions in
+            <strong>Projects</strong> and decide whether the original supports
+            that claim.
           </p>
           <a class="pill primary" href="resumix-demo/index.html"
             >Try the demo <span aria-hidden="true">↗</span></a
           >
           <p class="context">
-            This portfolio demo uses prepared edits and a sample résumé. You can
-            review four sections and print your choices without uploading a
-            file.
+            <em
+              >The interactive demo uses prepared suggestions and a sample
+              résumé. You can review four sections and print your
+              selections.</em
+            >
           </p>
         </div>
         <a
@@ -90,14 +92,13 @@
         ></a>
       </section>
       <section class="split" id="job">
-        <h2>Keeping the role in view</h2>
+        <h2>Keep the target role visible</h2>
         <div>
           <p>
-            A résumé may stay the same across applications while the job posting
-            changes. I added a job URL field to the comparison view so
-            candidates could see the target role alongside their edits. The
-            prototype still reads the URL from the sidebar. I’d connect both
-            fields to one saved value.
+            I added a job URL field to the comparison view to keep the target
+            role within reach during editing. The prototype still reads the URL
+            from the sidebar. My next change would connect both inputs to a
+            single saved value.
           </p>
           <a
             class="source"
@@ -108,35 +109,25 @@
         </div>
       </section>
       <section class="split" id="export">
-        <h2>When is a draft ready?</h2>
+        <h2>Verify the exported document</h2>
         <div>
           <p>
-            I checked for a final choice in every section before enabling
-            export. The interface lists the remaining decisions so a candidate
-            can go straight to the section they missed.
+            I added a check that identifies unresolved sections before enabling
+            export. During a local run with sample data, I found that the
+            original exporter could still fall back to text from the uploaded
+            résumé.
           </p>
           <p>
-            That check catches skipped sections. It can’t guarantee that the PDF
-            matches the choices. In a local run with sample data, the original
-            exporter fell back to text extracted from the upload. The portfolio
-            demo instead builds a printable preview directly from the selected
-            wording.
+            The portfolio demo builds a printable version from the selected
+            text. I would extend that check to the original PDF exporter by
+            comparing each exported section with the candidate’s approved
+            version.
           </p>
           <a
             class="source"
             href="https://github.com/labot1129/resumix/commit/17b7ac4f05c7274cf334445a8b640cca45355ec3"
             >See the PDF export checks <i class="arrow" aria-hidden="true"></i
           ></a>
-        </div>
-      </section>
-      <section class="split">
-        <h2>What I’d test next</h2>
-        <div>
-          <p>
-            I’d compare a full rewrite with a view that highlights individual
-            changes. I’d ask candidates to flag any unsupported claims before
-            exporting and observe which view makes those claims easier to catch.
-          </p>
         </div>
       </section>
       <div class="links">

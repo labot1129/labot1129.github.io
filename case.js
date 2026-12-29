@@ -2,56 +2,56 @@ const screens = [
   [
     "Entry",
     "One project, two starting points",
-    "A homeowner arrives with a rough idea. A designer arrives with a queue of projects. I used the first choice at sign-in to separate those tasks.",
-    "I connected Clerk sign-in to two routes. Clients start with questions about a room. Designers go straight to their project list.",
+    "A homeowner starts with a room to describe. A designer needs to see which projects need attention first.",
+    "I connected role selection to two routes through Clerk. Homeowners enter guided intake and designers open their project queue. A vendor portal is outside this prototype.",
     [7, "Choose a role"],
     [6, "Client sign-in"],
   ],
   [
     "Intake",
     "How do you ask for a feeling?",
-    "“Warm minimal” is a useful answer to a question about mood. It tells us very little about how much room there is for a new island.",
-    "I paired quick choices with typed answers so a client can name a mood in a tap and explain a tricky layout in their own words. Together with the room, goal, size and budget, those answers form the brief for the recommendation service.",
+    "A quick selection like “warm minimal” captures a feeling without asking the homeowner to know trade vocabulary. Keeping an existing island takes more explanation.",
+    "I paired presets with free text so the service could reuse structured preferences alongside room size, goals and budget without losing individual constraints.",
     [11, "Guided questions"],
     [1, "Matching preferences"],
   ],
   [
     "Directions",
     "A match is a starting point",
-    "A high match score can’t tell a client whether the light or the oak cabinets matter more. Opening the first result automatically would make that choice for them.",
-    "I presented the six AI-ranked directions as cards so the client can compare them side by side. The service waits for the client’s pick before assembling a material package.",
+    "A match score can rank rooms, but it can’t tell us which detail caught someone’s eye.",
+    "I showed six ranked directions and waited for the homeowner to choose one before requesting a material package. That leaves room to compare the lighting in one kitchen with the cabinetry in another.",
     [9, "Compare directions"],
     [10, "Explore a room"],
   ],
   [
     "Materials",
-    "From a room to a single finish",
-    "A client might like the stone but want different cabinetry. I connected the room view to a list of individual selections so they could make that distinction.",
-    "The kitchen example uses a prepared catalog. A swap changes the shared project record, keeping the item shown on the detail screen in sync with the package.",
+    "A first draft the client can change",
+    "Choosing a room gives the system a starting point. In the bathroom prototype, the service matches products from a sample catalog to the client’s preferences and budget, estimates quantities from room size and flags items for review. The client can keep the overall direction and change a single finish.",
+    "<em>These kitchen screens use fixed data, separate from the bathroom service.</em>",
     [12, "Review individual finishes"],
     [13, "Track open decisions"],
   ],
   [
     "Budget",
     "What does that choice cost?",
-    "Both finishes fit the $50,000 bathroom budget. A price tag alone leaves the client to work out what they can still spend on the rest of the room.",
-    "I linked each swap to the estimate so the total and remaining budget change together. Try the $1,400 swap below. These illustrative prices exclude labor. The static summary stays on brass for comparison.",
+    "Both finishes fit a $50,000 bathroom budget. I paired the estimate with the amount left so a homeowner can see what a fixture change frees up for the rest of the room.",
+    "<em>I rebuilt this comparison for the case study. The $1,400 difference is illustrative, covers materials only and excludes labor. The brass summary stays fixed.</em>",
     [5, "Budget review · rebuilt for clarity"],
-    [2, "Brass summary · text clarified"],
+    [2, "Fixed brass summary · text clarified"],
   ],
   [
     "Handoff",
-    "Ready to share, still open to change",
-    "In this bathroom example, the client confirmed six of nine items. If the brief showed only the selected finishes, a designer could mistake the other three for approvals.",
-    "I kept open decisions alongside the chosen direction and estimate so the designer can see what to ask about next. The confirmation screen illustrates the intended handoff. A local save does not send the brief to a designer.",
+    "Which choices are actually approved?",
+    "The homeowner confirmed six of nine bathroom items. The floor tile, faucet and shower system, and mirror and hardware still need a decision. I kept those questions beside the estimate so a designer could see what to discuss before quoting.",
+    "<em>The confirmation screen illustrates the intended handoff. Saving a local snapshot does not deliver the brief to a designer.</em>",
     [2, "Review · text clarified"],
     [4, "Handoff confirmation"],
   ],
   [
     "Designer",
-    "Pick up where the client left off",
-    "The designer needs to know which project needs attention, then what the homeowner chose. I separated those questions into a project list and a detailed review.",
-    "The dashboard groups projects by status. Opening the kitchen example brings the budget and itemized selections into view. This is a separate demo record, so its figures differ from the bathroom example.",
+    "Start with the open questions",
+    "A designer can scan the queue by status, then open a project to review selections, quantities and costs together. I separated those views so the designer could identify which items to check before the consultation.",
+    "<em>This kitchen review uses a separate demo record. It does not load the homeowner’s bathroom estimate.</em>",
     [15, "Designer project list"],
     [16, "Kitchen selection review"],
   ],
@@ -65,15 +65,20 @@ const files = {
   15: "hd011.webp",
   16: "hd007.webp",
 };
+// Source dimensions and visible device bounds in original pixels.
 const bounds = {
-  1: [354, 729, 27, 27, 302, 674],
-  2: [357, 715, 27, 16, 305, 680],
-  4: [344, 725, 19, 18, 305, 680],
-  6: [355, 724, 24, 26, 302, 674],
-  9: [900, 1747, 52, 30, 794, 1687],
-  10: [338, 698, 10, 10, 317, 678],
-  11: [342, 713, 15, 23, 302, 674],
-  13: [840, 1871, 20, 22, 800, 1827],
+  1: [354, 729, 18, 18, 320, 692],
+  2: [357, 715, 18, 7, 323, 698],
+  4: [344, 725, 10, 9, 323, 699],
+  6: [355, 724, 15, 17, 320, 692],
+  7: [853, 1844, 0, 0, 853, 1844],
+  9: [900, 1747, 45, 0, 810, 1747],
+  10: [338, 698, 7, 0, 324, 698],
+  11: [342, 713, 6, 14, 320, 692],
+  12: [853, 1844, 0, 0, 853, 1844],
+  13: [840, 1871, 0, 22, 840, 1827],
+  15: [854, 1844, 0, 0, 854, 1844],
+  16: [853, 1845, 0, 0, 853, 1845],
 };
 const chapters = document.querySelector("#chapters"),
   steps = document.querySelector("#steps"),
@@ -88,31 +93,32 @@ const descriptions = {
   9: "A grid of room directions with one selected for exploration.",
   10: "Kitchen view with fixtures and finishes labeled in place.",
   11: "Guided conversation about a warm minimal kitchen with budget options.",
-  12: "A selected countertop and alternatives in the kitchen material package.",
+  12: "Calacatta Quartz marked “In your plan” above individual kitchen finishes.",
   13: "Decision tracker showing material selections still under review.",
   15: "Designer project list with status filters, budgets and progress.",
   16: "Kitchen review with furnishings, quantities and an itemized total.",
 };
+function screenImage(n) {
+  const img = new Image();
+  [img.width, img.height] = bounds[n];
+  img.alt = descriptions[n];
+  img.loading = "lazy";
+  img.src = files[n] || String(n).padStart(2, "0") + ".png";
+  return img;
+}
 function phone(n) {
-  let node = document.createElement("div");
+  const node = document.createElement("div");
   node.className = "phone";
   if (n === 5)
     node.append(document.querySelector("#cost").content.cloneNode(true));
   else {
-    let img = new Image();
-    img.alt = descriptions[n];
-    img.src = files[n] || String(n).padStart(2, "0") + ".png";
-    let [w, h, x, y, cw, ch] = bounds[n] || [100, 100, 0, 0, 100, 100];
-    img.style.cssText =
-      "width:" +
-      (100 * w) / cw +
-      "%;height:" +
-      (100 * h) / ch +
-      "%;left:" +
-      (-100 * x) / cw +
-      "%;top:" +
-      (-100 * y) / ch +
-      "%";
+    const img = screenImage(n);
+    const [w, h, x, y, cw, ch] = bounds[n];
+    // Center the visible device at its native ratio within a shared frame.
+    const scale = Math.min(1 / cw, 2.157 / ch);
+    img.style.width = 100 * w * scale + "%";
+    img.style.left = 100 * (0.5 - (x + cw / 2) * scale) + "%";
+    img.style.top = 100 * (0.5 - ((y + ch / 2) * scale) / 2.157) + "%";
     node.append(img);
   }
   if (n === 2)
@@ -122,6 +128,35 @@ function phone(n) {
     );
   return node;
 }
+function shot(n, label) {
+  const btn = document.createElement("button");
+  btn.className = "shot";
+  btn.insertAdjacentHTML("afterbegin", '<b class="sr-only">Enlarge </b>');
+  btn.setAttribute("aria-haspopup", "dialog");
+  const frame = phone(n);
+  frame.setAttribute("aria-hidden", "true");
+  const caption = document.createElement("span");
+  caption.textContent = label;
+  btn.append(frame, caption);
+  btn.onclick = () => {
+    btn.focus({ preventScroll: true });
+    const full = n === 5 ? phone(n) : screenImage(n);
+    if (n !== 5) {
+      full.loading = "eager";
+      full.style.setProperty("--native", full.width + "px");
+    }
+    detail.replaceChildren(full);
+    detail.className = "";
+    viewer.querySelector("span").textContent = label;
+    zoomBtn.textContent = "Zoom in";
+    viewer.showModal();
+    detail.scrollTo(0, 0);
+  };
+  return btn;
+}
+document
+  .querySelector(".roles .pair")
+  .append(shot(12, "Homeowner"), shot(16, "Designer"));
 screens.forEach(([name, title, a, b, ...pics], i) => {
   let id = name.toLowerCase();
   steps.insertAdjacentHTML(
@@ -129,7 +164,6 @@ screens.forEach(([name, title, a, b, ...pics], i) => {
     '<a href="#' + id + '">' + name + "</a>",
   );
   if (!a) {
-    document.querySelector(".split").id = id;
     return;
   }
   let section = document.createElement("section");
@@ -137,6 +171,8 @@ screens.forEach(([name, title, a, b, ...pics], i) => {
   section.className = "chapter";
   section.innerHTML =
     '<div class="copy"><small>' +
+    String(i + 1).padStart(2, "0") +
+    " / " +
     name +
     "</small><h2>" +
     title +
@@ -145,27 +181,60 @@ screens.forEach(([name, title, a, b, ...pics], i) => {
     "</p><p>" +
     b +
     '</p></div><div class="gallery"></div>';
-  for (let [n, label] of pics) {
-    let btn = document.createElement("button");
-    btn.className = "shot";
-    btn.append(phone(n));
-    btn.firstChild.setAttribute("aria-hidden", "true");
-    btn.insertAdjacentHTML("beforeend", "<span>" + label + "</span>");
-    btn.insertAdjacentHTML("afterbegin", '<b class="sr-only">Enlarge </b>');
-    btn.onclick = () => {
-      btn.focus({ preventScroll: true });
-      detail.replaceChildren(phone(n));
-      detail.className = "";
-      viewer.querySelector("span").textContent = label;
-      zoomBtn.textContent = "Zoom in";
-      viewer.showModal();
-      detail.scrollTop = 0;
-      detail.scrollLeft = 0;
+  const copy = section.querySelector(".copy");
+  const gallery = section.querySelector(".gallery");
+  for (const [n, label] of pics) gallery.append(shot(n, label));
+  if (id === "handoff") {
+    // Keep the caveat beside the confirmation even when the pair stacks.
+    const note = copy.querySelector("em").parentElement;
+    const stacked = matchMedia("(max-width: 570px)");
+    const placeNote = () => {
+      if (stacked.matches) gallery.lastElementChild.before(note);
+      else copy.append(note);
     };
-    section.lastChild.append(btn);
+    placeNote();
+    stacked.addEventListener("change", placeNote);
+  }
+  if (id === "materials") {
+    section.append(document.querySelector("#study").content.cloneNode(true));
+    const grid = section.querySelector(".details-grid");
+    // Offsets in source pixels. The dialog always opens the full asset.
+    for (const [n, label, y, caption] of [
+      [
+        9,
+        "Explore 1 selected",
+        1220,
+        "The count on the action tells the homeowner exactly how many directions they’re taking forward.",
+      ],
+      [
+        12,
+        "In your plan",
+        593,
+        "The checkmark and label tie the chosen finish to its photo and name, so the homeowner can verify the countertop at a glance.",
+      ],
+      [
+        13,
+        "Needs review",
+        203,
+        "The tracker pairs a percentage with a review label. A finish can appear in the plan while confirmation is still pending.",
+      ],
+    ]) {
+      const figure = document.createElement("figure");
+      const btn = shot(n, label);
+      const crop = document.createElement("div");
+      crop.className = "crop";
+      const img = screenImage(n);
+      img.style.transform = "translateY(" + (-100 * y) / img.height + "%)";
+      crop.append(img);
+      btn.querySelector(".phone").replaceWith(crop);
+      const note = document.createElement("figcaption");
+      note.textContent = caption;
+      figure.append(btn, note);
+      grid.append(figure);
+    }
   }
   if (id === "directions") {
-    section.firstChild.insertAdjacentHTML(
+    copy.insertAdjacentHTML(
       "beforeend",
       `
   <details class="technical">
@@ -177,7 +246,7 @@ screens.forEach(([name, title, a, b, ...pics], i) => {
     );
   }
   if (id === "budget")
-    section.firstChild.insertAdjacentHTML(
+    copy.insertAdjacentHTML(
       "beforeend",
       '<div class="try"><div role="group" aria-label="Fixture finish"><button aria-pressed="true">Brass</button><button aria-pressed="false">Brushed nickel</button></div><output aria-live="polite"></output><small><a href="05.png" target="_blank">View the source screen <i class="arrow" aria-hidden="true"></i></a></small></div>',
     );
@@ -215,7 +284,8 @@ function applyFinish(nickel) {
     <span>Materials <b>${format(materials)}</b></span>
     <span>Fixtures <b>${format(fixtures)}</b></span>
     <span>Lighting <b>${format(lighting)}</b></span>
-    <span>Left at high estimate <b>${format(50000 - high)}</b></span>`;
+    <span>Left at high estimate <b>${format(50000 - high)}</b></span>
+    <span>Material cost vs. brass <b>${nickel ? "−$1,400" : "$0"}</b></span>`;
   document.querySelectorAll(".cost").forEach((card) => {
     card.querySelector(".allocation b").textContent = format(base);
     card.querySelector(".allocation div:nth-of-type(3) b").textContent =

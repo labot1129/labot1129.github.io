@@ -35,81 +35,134 @@
     <main class="case">
       <section class="opening" id="top">
         <div>
-          <small>01 / 2026 · UPenn SPARC · Academic team prototype</small>
+          <small
+            >01 / University of Pennsylvania · SPARC team prototype · May–August
+            2026</small
+          >
           <h1>AlignSpace</h1>
           <p>From “I love this room” to a brief a designer can use.</p>
-          <div class="role">
-            <small>My role</small>Product planning &amp; team coordination ·
-            Interaction design · Frontend implementation
+          <div class="story">
+            <p>
+              A homeowner can point to a kitchen they love without knowing
+              whether it’s the oak, the lighting or the layout that draws them
+              in. In my design work, I kept translating those conversations into
+              similar lists of materials, prices and questions.
+            </p>
+            <p>
+              We built AlignSpace to give homeowners room to explore before a
+              consultation. Their preferences and budget guide a first draft of
+              the materials list. The designer’s workspace shows which choices
+              the client has confirmed and which still need a conversation.
+            </p>
           </div>
+          <a class="pill primary" href="#entry">Explore the screens ↓</a>
         </div>
-        <div>
-          <p>
-            A client shows me a kitchen photo. Is it the light, the oak, or the
-            way the countertop meets the backsplash?
-          </p>
-          <p>
-            In my design work, I kept piecing together answers from
-            conversations, reference photos and budget notes. Our SPARC team
-            prototyped a way for clients to compare AI-ranked rooms, choose
-            finishes and flag open questions for their designer.
-          </p>
-          <p>My teammates built the AI pipeline, backend and infrastructure.</p>
-        </div>
+        <figure class="roles">
+          <div class="pair"></div>
+          <figcaption>
+            <em
+              >Static examples from two rooms. The kitchen screens use fixed
+              data. The AI service uses a bathroom catalog.</em
+            >
+          </figcaption>
+        </figure>
       </section>
-      <section class="contributions" aria-label="My contributions">
+      <section class="contributions" aria-labelledby="ownership">
+        <small id="ownership">My contribution</small>
         <div>
           <h2>Product &amp; coordination</h2>
           <p>
-            I proposed requirements, helped set the product direction and
-            coordinated team tasks and follow-ups.
+            I proposed requirements based on recurring client consultations,
+            coordinated team priorities and helped create and present our pitch.
           </p>
         </div>
         <div>
-          <h2>Interaction &amp; implementation</h2>
+          <h2>Visual &amp; interaction design</h2>
           <p>
-            I designed key flows, from sharing preferences to reviewing
-            finishes, and built the client and designer interfaces in React.
+            I designed the identity, landing page and key interactions, from
+            exploring a direction to reviewing individual finishes.
           </p>
         </div>
         <div>
-          <h2>Presentation &amp; storytelling</h2>
+          <h2>Front-end implementation</h2>
           <p>
-            I helped structure and create our pitch deck and project
-            presentation to explain how the prototype works.
+            I built the homeowner and designer interfaces in React and Next.js
+            and integrated the team’s FastAPI services.
           </p>
         </div>
       </section>
-      <section class="pathway" aria-labelledby="flow-title">
-        <h2 id="flow-title">Where the client decides</h2>
-        <ol>
-          <li>
-            <small>01 &nbsp; Client</small>Describe the room and set a budget.
-          </li>
-          <li>
-            <small>02 &nbsp; AI service</small>Rank six directions against the
-            brief.
-          </li>
-          <li>
-            <small>03 &nbsp; Client</small>Choose a direction before materials
-            are priced.
-          </li>
-          <li>
-            <small>04 &nbsp; Review</small>Swap finishes and flag decisions for
-            the designer.
-          </li>
-        </ol>
+      <section class="pathway comparison" aria-labelledby="flow-title">
+        <h2 id="flow-title">What could happen before the first meeting?</h2>
         <p>
-          SPARC team prototype · This diagram explains the flow. The screens are
-          static examples from two rooms. I rebuilt the budget comparison for
-          this case study.
+          I wanted the first conversation to start with what still needed a
+          designer’s judgment. That meant separating the work a client could do
+          independently from the work a professional needed to review.
         </p>
+        <table aria-labelledby="flow-title">
+          <thead>
+            <tr>
+              <th scope="col">Stage</th>
+              <th scope="col">In my design practice</th>
+              <th scope="col">In the prototype</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Discovery</th>
+              <td>
+                <small aria-hidden="true">In my design practice</small>Interpret
+                photos and notes during a consultation
+              </td>
+              <td>
+                <small aria-hidden="true">In the prototype</small>Homeowners
+                explore visual directions and describe constraints in advance
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">First estimate</th>
+              <td>
+                <small aria-hidden="true">In my design practice</small>Assemble
+                familiar materials and check prices by hand
+              </td>
+              <td>
+                <small aria-hidden="true">In the prototype</small>A preset and a
+                sample catalog provide a starting list with estimated costs
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Review</th>
+              <td>
+                <small aria-hidden="true">In my design practice</small
+                >Reconstruct which details the client approved
+              </td>
+              <td>
+                <small aria-hidden="true">In the prototype</small>The review
+                view separates confirmed choices from open decisions
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </section>
+
       <div class="rail" id="chapter-menu" tabindex="-1">
         <nav id="steps" aria-label="Case study sections"></nav>
         <a href="#page-top" class="top">Back to top</a>
       </div>
       <div id="chapters"></div>
+      <template id="study">
+        <section class="study" aria-labelledby="study-title">
+          <div>
+            <h3 id="study-title">How the interface communicates a decision</h3>
+            <p>
+              I created the visual identity and landing page, then carried the
+              typography and color system into both workspaces. I used Codex and
+              Figma MCP to explore layouts and refined the spacing and hierarchy
+              in Figma.
+            </p>
+          </div>
+          <div class="details-grid"></div>
+        </section>
+      </template>
       <dialog id="viewer" aria-label="Design detail">
         <div class="bar">
           <span></span><button id="zoom">Zoom in</button
@@ -150,10 +203,14 @@
         <h3>What I built</h3>
         <div>
           <p>
-            I built client and designer interfaces in Next.js and React,
-            connected Clerk sign-in and integrated the team’s FastAPI services.
             JJ Kim, Adam Tschida, Sam Effiom and I collaborated on the SPARC
-            prototype.
+            prototype. My teammates developed the AI pipeline, backend and
+            infrastructure.
+          </p>
+          <p>
+            The system can suggest products and estimate costs. Homeowners
+            decide what they like. Designers still need to confirm quantities,
+            feasibility and final specifications before quoting the work.
           </p>
           <p>
             A finish appears twice, in its own detail view and in the full
@@ -180,19 +237,30 @@
         </div>
       </section>
       <section class="split">
-        <h3>Where the prototype ends</h3>
+        <h3>What I would test next</h3>
         <div>
           <p>
-            The kitchen demo uses a fixed dataset. The AI service started with a
-            bathroom catalog, and the sample prices cover materials only. Local
-            history lets a client revisit choices, but an offline snapshot
-            cannot confirm that a designer received them.
+            I’d give a homeowner and a designer the same brief and ask each to
+            mark which items are approved. Where their answers differ, I’d
+            revisit the labels and visual hierarchy. I’d also compare the time
+            designers spend preparing a first materials list with and without
+            the draft, and record which suggestions they need to correct.
           </p>
           <p>
-            Next I want to connect the kitchen catalog to the recommendation
-            service and test one complete handoff across two accounts. The check
-            is simple. After a client swaps the countertop and signs out, does
-            the designer see the same finish, estimate and open decisions?
+            To test persistence across accounts, I’d save a homeowner’s brief,
+            sign in as the designer in a separate browser and check that the
+            selections, open questions and estimate match.
+          </p>
+        </div>
+      </section>
+      <section class="split">
+        <h3>Future direction</h3>
+        <div>
+          <p>
+            A future version could connect a firm’s previous specifications with
+            supplier catalogs. Designers could compare alternatives against a
+            budget, check when prices were updated and verify product details
+            before sharing a recommendation.
           </p>
         </div>
       </section>

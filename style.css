@@ -1016,3 +1016,18 @@ footer {
     letter-spacing: 0.025em;
   }
 }
+.availability {
+  max-width: min(52ch, 92%);
+  margin-bottom: 18px;
+}
+.lead .actions {
+  flex-wrap: wrap;
+}
+.lead .pill {
+  white-space: nowrap;
+}
+@media (max-width: 390px) {
+  .lead .pill {
+    padding-inline: 12px;
+  }
+}
